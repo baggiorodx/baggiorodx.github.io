@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marcenaria embutida — CAD</title>
+  <style>
+    :root {
+      --ink: #1d1b16;
+      --muted: #6b6458;
+      --line: #ddd6c8;
+      --bg: #f6f3ee;
+      --card: #fffcf7;
+      --accent: #9a3b2f;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      padding: 40px 24px 16px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    h1 { font-size: 1.8rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .note {
+      color: var(--muted);
+      max-width: 62ch;
+    }
+    .note strong { color: var(--accent); }
+    main { max-width: 1120px; margin: 0 auto; padding: 8px 24px 64px; }
+    section { margin: 28px 0; }
+    h2 { font-size: 1.1rem; margin: 0 0 12px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card img, .card svg { display: block; width: 100%; height: auto; }
+    #view3d {
+      height: 520px;
+      background: #e8e4da;
+    }
+    .downloads {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+    }
+    .downloads a {
+      display: block;
+      padding: 12px 14px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .downloads a:hover { border-color: var(--accent); }
+    .downloads small { display: block; color: var(--muted); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 0.92rem;
+    }
+    th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+    th { font-weight: 600; background: #efebe3; }
+    .hint { font-size: 0.85rem; color: var(--muted); }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <header>
+    <h1>Marcenaria embutida — lareira, TV e sob-escada</h1>
+    <p class="note">
+      CAD gerado a partir da fotografia. Medidas em milímetros,
+      <strong>estimadas</strong> com pé-direito de 2740&nbsp;mm (9'-0").
+      Não usar para fabricação sem conferência no local.
+    </p>
+  </header>
+  <main>
+    <section>
+      <h2>Elevação frontal</h2>
+      <div class="card">
+        <img src="output/elevacao.png" alt="Elevação frontal cotada da marcenaria" />
+      </div>
+    </section>
+    <section>
+      <h2>Modelo 3D</h2>
+      <p class="hint">Arraste para orbitar · scroll para zoom</p>
+      <div class="card" id="view3d"></div>
+    </section>
+    <section>
+      <h2>Vista isométrica</h2>
+      <div class="card">
+        <img src="output/isometrica.png" alt="Vista isométrica do modelo 3D" />
+      </div>
+    </section>
+    <section>
+      <h2>Baixar CAD</h2>
+      <div class="downloads">
+        <a href="output/01-elevacao-frontal.dxf" download>
+          Elevação DXF<small>AutoCAD, LibreCAD, Fusion</small>
+        </a>
+        <a href="output/02-planta.dxf" download>
+          Planta DXF<small>Vista superior</small>
+        </a>
+        <a href="output/03-corte-AA.dxf" download>
+          Corte A-A DXF<small>Centro da lareira</small>
+        </a>
+        <a href="output/elevacao.svg" download>
+          Elevação SVG<small>Inkscape, Illustrator</small>
+        </a>
+        <a href="output/modelo-3d.obj" download>
+          Modelo 3D OBJ<small>Blender, SketchUp</small>
+        </a>
+        <a href="output/modelo-3d.scad" download>
+          OpenSCAD<small>Modelo paramétrico</small>
+        </a>
+        <a href="output/cotas.csv" download>
+          Cotas CSV<small>Planilha</small>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Cotas principais</h2>
+      <table>
+        <thead><tr><th>Peça</th><th>mm</th><th>cm</th></tr></thead>
+        <tbody>
+          <tr><td>Pé-direito</td><td>2740</td><td>274</td></tr>
+          <tr><td>Largura total</td><td>5180</td><td>518</td></tr>
+          <tr><td>Coluna esquerda</td><td>720</td><td>72</td></tr>
+          <tr><td>Centro (lareira + TV)</td><td>1580</td><td>158</td></tr>
+          <tr><td>Coluna direita</td><td>720</td><td>72</td></tr>
+          <tr><td>Sob a escada (3 portas)</td><td>2160</td><td>216</td></tr>
+          <tr><td>Altura das bases</td><td>860</td><td>86</td></tr>
+          <tr><td>Vão da lareira</td><td>920 × 700</td><td>92 × 70</td></tr>
+          <tr><td>TV (nicho 65")</td><td>1440 × 820</td><td>144 × 82</td></tr>
+          <tr><td>Profundidade base / prateleira / lareira</td><td>450 / 330 / 500</td><td>45 / 33 / 50</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <script type="module">
+    import * as THREE from "three";
+    import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+    import { OBJLoader } from "three/addons/loaders/OBJLoader.js";
+    import { MTLLoader } from "three/addons/loaders/MTLLoader.js";
+
+    const el = document.getElementById("view3d");
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0xe8e4da);
+    const camera = new THREE.PerspectiveCamera(40, 1, 1, 50000);
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    el.appendChild(renderer.domElement);
+
+    scene.add(new THREE.AmbientLight(0xffffff, 0.7));
+    const key = new THREE.DirectionalLight(0xfff6e8, 1.1);
+    key.position.set(4000, 6000, 8000);
+    scene.add(key);
+    const fill = new THREE.DirectionalLight(0xc8d8e8, 0.45);
+    fill.position.set(-5000, 2000, 2000);
+    scene.add(fill);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+
+    function fit() {
+      const w = el.clientWidth, h = el.clientHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+    }
+    fit();
+    new ResizeObserver(fit).observe(el);
+
+    const mtlLoader = new MTLLoader();
+    mtlLoader.setPath("output/");
+    mtlLoader.load("modelo-3d.mtl", (mtl) => {
+      mtl.preload();
+      const objLoader = new OBJLoader();
+      objLoader.setMaterials(mtl);
+      objLoader.setPath("output/");
+      objLoader.load("modelo-3d.obj", (obj) => {
+        scene.add(obj);
+        const box = new THREE.Box3().setFromObject(obj);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        controls.target.copy(center);
+        camera.position.set(
+          center.x + size.x * 0.15,
+          center.y + size.y * 2.4,
+          center.z + size.z * 0.55
+        );
+        camera.lookAt(center);
+        controls.update();
+      });
+    });
+
+    (function loop() {
+      requestAnimationFrame(loop);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

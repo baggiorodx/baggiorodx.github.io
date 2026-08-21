@@ -1,0 +1,22 @@
+item,valor_mm,valor_cm,notas
+pe_direito,2740,274.0,"estimado 9'-0"""
+largura_coluna_esquerda,720,72.0,4 vãos abertos + base
+largura_centro,1580,158.0,lareira + nicho TV
+largura_coluna_direita,720,72.0,3 vãos abertos + base
+largura_sob_escada,2160,216.0,3 portas
+largura_total,5180,518.0,
+altura_base,860,86.0,soco + gaveta + 2 portas
+altura_gaveta,150,15.0,
+vao_lareira_l,920,92.0,
+vao_lareira_h,700,70.0,
+tv_l,1440,144.0,"classe 65"""
+tv_h,820,82.0,
+profundidade_base,450,45.0,
+profundidade_prateleiras,330,33.0,
+profundidade_lareira,500,50.0,
+espessura_painel,19,1.9,MDF 18/19 mm
+espelho_escada,175,17.5,
+piso_escada,240,24.0,
+n_prateleiras_esq,4,,vãos abertos
+n_prateleiras_dir,3,,vãos abertos
+n_portas_escada,3,,

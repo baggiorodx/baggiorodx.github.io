@@ -1,0 +1,12 @@
+newmtl millwork
+Kd 0.95 0.93 0.88
+Ka 0.2 0.2 0.2
+
+newmtl stone
+Kd 0.82 0.78 0.72
+
+newmtl black
+Kd 0.08 0.08 0.08
+
+newmtl wood
+Kd 0.69 0.54 0.38
